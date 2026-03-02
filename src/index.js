@@ -1,10 +1,21 @@
 const express = require('express');
 // console.log(typeof express);
+const connection = require('../database/db.js');
+connection.connect();
+
 const app =express();
 // console.log(app);
 
 app.get("/api/users" , (req,res)=>{
-    res.send('Fetch Data From Database');
+    // res.send('Fetch Data From Database');
+    connection.query('select * from users4',function (error, results, fields) {
+        if(!error){
+            res.send(results);
+        }  
+        else{
+            res.send(error);
+        }
+    })
 });
 app.post("/api/users" , (req,res)=>{
     res.send('Insert Data in Database');
